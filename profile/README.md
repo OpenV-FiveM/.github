@@ -5,7 +5,7 @@
   <img src="https://raw.githubusercontent.com/OpenV-FiveM/.github/main/profile/assets/banner.png" alt="OpenV" width="100%">
 </a>
 
-<h3 align="center">The free, open-source foundation for FiveM roleplay servers.</h3>
+<h3 align="center">The free, open-source framework and complete server for FiveM roleplay.</h3>
 
 <p align="center">
   <a href="https://discord.gg/59jFg4K2Kd"><img src="https://img.shields.io/discord/1580597967742836748?style=for-the-badge&label=Discord&logo=discord&logoColor=white&labelColor=101114&color=5865F2" alt="Discord"></a>
@@ -21,7 +21,10 @@ money they have, what your staff are allowed to do and how the server is set up.
 of it. ESX and QBCore fill that role on many servers today.
 
 OpenV is a fresh take on that foundation, built for servers that want a real economy and a real staff team. It is
-written in TypeScript, free under the MIT license, and built in the open. It isn't ready for live servers yet.
+written in TypeScript, free under the MIT license, and built in the open. And it doesn't stop at the foundation:
+OpenV will ship as a complete roleplay server built on it, with characters, jobs, police and EMS, vehicles, housing,
+a phone, crime and more. Run it as it comes, or switch modules off and bring your own. It isn't ready for live
+servers yet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OpenV-FiveM/.github/main/profile/assets/features-dark.svg">
@@ -50,7 +53,7 @@ foundation. We want it to be the last framework you ever need to switch to, and 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OpenV-FiveM/.github/main/profile/assets/roadmap-dark.svg">
-  <img src="https://raw.githubusercontent.com/OpenV-FiveM/.github/main/profile/assets/roadmap-light.svg" width="100%" alt="Roadmap: Planning is done, Core is in progress, then Building blocks, Screens and Gameplay">
+  <img src="https://raw.githubusercontent.com/OpenV-FiveM/.github/main/profile/assets/roadmap-light.svg" width="100%" alt="Roadmap: Planning is done, Core is in progress, then Foundations, Screens, Playable, Jobs and City">
 </picture>
 
 Each stage starts once the one before it is finished and tested. The details are in the

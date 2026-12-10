@@ -29,11 +29,13 @@ const FEATURES = [
 
 /** status: done | now | planned. Exactly one stage should be `now`. */
 const STAGES = [
-  { name: 'Planning', detail: ['The full design,', 'written in public'], status: 'done' },
-  { name: 'Core', detail: ['Accounts, money,', 'permissions, logs'], status: 'now' },
-  { name: 'Building blocks', detail: ['Characters, government,', 'treasury and taxes'], status: 'planned' },
-  { name: 'Screens', detail: ['In-game look and the', 'live settings editor'], status: 'planned' },
-  { name: 'Gameplay', detail: ['Banking, inventory,', 'vehicles, jobs'], status: 'planned' },
+  { name: 'Planning', detail: ['The full design,', 'in public'], status: 'done' },
+  { name: 'Core', detail: ['Money, logs,', 'permissions, zones'], status: 'now' },
+  { name: 'Foundations', detail: ['SDKs, characters,', 'government'], status: 'planned' },
+  { name: 'Screens', detail: ['In-game UI and', 'live settings'], status: 'planned' },
+  { name: 'Playable', detail: ['Inventory, cars,', 'banking, medical'], status: 'planned' },
+  { name: 'Jobs', detail: ['Police, EMS,', 'mechanics, shops'], status: 'planned' },
+  { name: 'City', detail: ['Phone, housing,', 'crime, heists'], status: 'planned' },
 ];
 
 // ---------------------------------------------------------------- feature cards
