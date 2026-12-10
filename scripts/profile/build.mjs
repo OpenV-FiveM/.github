@@ -1,18 +1,19 @@
-// Redraws the Activity section of profile/README.md: the numbers line between the markers and the commits chart
-// (profile/assets/commits-{dark,light}.svg). Runs daily in .github/workflows/profile.yml; no dependencies.
+// Redraws the Activity panel of profile/README.md (profile/assets/activity-{dark,light}.svg): three number tiles
+// above a contribution grid of the last year.
+// Runs daily in .github/workflows/profile.yml; no dependencies.
 //
 //   GITHUB_TOKEN=... node scripts/profile/build.mjs
 //
-// Counts commits on each public repo's default branch over the last 52 weeks. This repo (.github) and bot
-// commits are left out, so the daily redraw never counts itself.
+// Counts commits on each public repo's default branch. This repo (.github) and bot commits are left out, so the
+// daily redraw never counts itself.
 
-import { readFile, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
+import { cardGradient, esc, svg, THEMES } from './theme.mjs';
 
 const ORG = 'OpenV-FiveM';
 const SKIP_REPOS = new Set(['.github']);
-const WEEKS = 52;
+const WEEKS = 53;
 const DAY = 86_400_000;
-const README = new URL('../../profile/README.md', import.meta.url);
 const ASSETS = new URL('../../profile/assets/', import.meta.url);
 
 const token = process.env.GITHUB_TOKEN;
@@ -42,100 +43,103 @@ async function all(path) {
 
 const now = new Date();
 const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-// Weeks start on Monday; the last column is the current week.
+// Columns are weeks starting on Monday; the last column is the current week.
 const thisMonday = today - ((new Date(today).getUTCDay() + 6) % 7) * DAY;
-const firstMonday = thisMonday - (WEEKS - 1) * 7 * DAY;
+const firstDay = thisMonday - (WEEKS - 1) * 7 * DAY;
+const days = (today - firstDay) / DAY + 1;
 
 const repos = (await all(`/orgs/${ORG}/repos?type=public&per_page=100`)).filter(
   (r) => !SKIP_REPOS.has(r.name) && !r.archived && !r.fork,
 );
 
-const weekly = new Array(WEEKS).fill(0);
+const daily = new Array(WEEKS * 7).fill(0);
 let commits = 0;
 let stars = 0;
 for (const repo of repos) {
   stars += repo.stargazers_count;
-  const since = new Date(firstMonday).toISOString();
-  const list = await all(`/repos/${ORG}/${repo.name}/commits?since=${since}&per_page=100`);
+  const list = await all(`/repos/${ORG}/${repo.name}/commits?since=${new Date(firstDay).toISOString()}&per_page=100`);
   for (const c of list) {
     if (c.author?.type === 'Bot' || /\[bot\]/.test(c.commit?.author?.name ?? '')) continue;
-    const at = Date.parse(c.commit.author.date);
-    const week = Math.floor((at - firstMonday) / (7 * DAY));
-    if (week < 0 || week >= WEEKS) continue;
-    weekly[week] += 1;
+    const day = Math.floor((Date.parse(c.commit.author.date) - firstDay) / DAY);
+    if (day < 0 || day >= days) continue;
+    daily[day] += 1;
     commits += 1;
   }
 }
+const activeDays = daily.filter((c) => c > 0).length;
 
-// ---------------------------------------------------------------- chart
+// ---------------------------------------------------------------- activity panel
 
-const THEMES = {
-  dark: { bar: '#f0f6fc', empty: '#21262d', text: '#8b949e', grid: '#30363d' },
-  light: { bar: '#1f2328', empty: '#eaeef2', text: '#59636e', grid: '#d1d9e0' },
-};
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-function chart(theme) {
-  const c = THEMES[theme];
-  const width = 900;
-  const height = 200;
-  const left = 36;
-  const right = 8;
-  const top = 12;
-  const bottom = 28;
-  const plotH = height - top - bottom;
-  const step = (width - left - right) / WEEKS;
-  const barW = Math.max(2, step - 3);
-  const max = Math.max(4, ...weekly);
-  const niceMax = Math.ceil(max / 4) * 4;
-
-  const parts = [];
-  for (let i = 0; i <= 4; i++) {
-    const value = (niceMax / 4) * i;
-    const y = top + plotH - (value / niceMax) * plotH;
-    parts.push(`<line x1="${left}" x2="${width - right}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${c.grid}" stroke-width="1" stroke-dasharray="${i === 0 ? '' : '2 4'}"/>`);
-    parts.push(`<text x="${left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end">${value}</text>`);
-  }
-  weekly.forEach((count, i) => {
-    const x = left + i * step + (step - barW) / 2;
-    const h = count === 0 ? 2 : Math.max(3, (count / niceMax) * plotH);
-    const fill = count === 0 ? c.empty : c.bar;
-    const weekStart = new Date(firstMonday + i * 7 * DAY).toISOString().slice(0, 10);
-    parts.push(
-      `<rect x="${x.toFixed(1)}" y="${(top + plotH - h).toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" fill="${fill}"><title>Week of ${weekStart}: ${count} commit${count === 1 ? '' : 's'}</title></rect>`,
-    );
-  });
-  // A month label under the first week that starts in each month.
-  let lastMonth = -1;
-  weekly.forEach((_, i) => {
-    const d = new Date(firstMonday + i * 7 * DAY);
-    if (d.getUTCMonth() !== lastMonth && d.getUTCDate() <= 7) {
-      lastMonth = d.getUTCMonth();
-      parts.push(`<text x="${(left + i * step).toFixed(1)}" y="${height - 8}">${MONTHS[lastMonth]}</text>`);
-    }
-  });
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Commits per week over the last year">
-<style>text{font:11px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:${c.text}}</style>
-${parts.join('\n')}
-</svg>
-`;
-}
-
-for (const theme of Object.keys(THEMES)) {
-  await writeFile(new URL(`commits-${theme}.svg`, ASSETS), chart(theme));
-}
-
-// ---------------------------------------------------------------- numbers
-
 const n = (value) => value.toLocaleString('en-US');
-const plural = (value, word) => `${n(value)} ${word}${value === 1 ? '' : 's'}`;
-const repoCount = `${n(repos.length)} ${repos.length === 1 ? 'repository' : 'repositories'}`;
-const line =
-  `${plural(commits, 'commit')} across ${repoCount} in the last year` + (stars > 0 ? `, and ${plural(stars, 'star')} so far.` : '.');
 
-const readme = await readFile(README, 'utf8');
-const updated = readme.replace(/(<!-- numbers:start -->\n)[\s\S]*?(\n<!-- numbers:end -->)/, `$1${line}$2`);
-if (updated === readme && !readme.includes(line)) throw new Error('numbers markers not found in profile/README.md');
-await writeFile(README, updated);
-console.log(line);
+function level(count, max) {
+  if (count === 0) return 0;
+  return Math.min(4, Math.max(1, Math.ceil((count / max) * 4)));
+}
+
+function activity(t, theme) {
+  const W = 880;
+  const gap = 16;
+  const tileH = 104;
+  const tiles = [
+    { value: n(commits), label: 'commits in the last year' },
+    { value: n(activeDays), label: activeDays === 1 ? 'day with commits' : 'days with commits' },
+    { value: n(repos.length), label: repos.length === 1 ? 'public repository' : 'public repositories' },
+  ];
+  const tileW = (W - gap * (tiles.length - 1)) / tiles.length;
+  const grad = `act-${theme}`;
+  const parts = [];
+
+  tiles.forEach((tile, i) => {
+    const x = i * (tileW + gap);
+    parts.push(`<rect x="${(x + 0.5).toFixed(1)}" y="0.5" width="${(tileW - 1).toFixed(1)}" height="${tileH - 1}" rx="14" fill="url(#${grad})" stroke="${t.border}"/>`);
+    parts.push(`<text x="${(x + 24).toFixed(1)}" y="58" font-size="38" font-weight="800" fill="${t.title}">${esc(tile.value)}</text>`);
+    parts.push(`<text x="${(x + 24).toFixed(1)}" y="84" font-size="13" fill="${t.text}">${esc(tile.label)}</text>`);
+  });
+
+  // Contribution grid inside its own card.
+  const gridTop = tileH + gap;
+  const cell = 11;
+  const pitch = 14;
+  const gridW = WEEKS * pitch - (pitch - cell);
+  const left = (W - gridW) / 2;
+  const top = gridTop + 40;
+  const cardH = 40 + 7 * pitch + 44;
+  parts.push(`<rect x="0.5" y="${gridTop + 0.5}" width="${W - 1}" height="${cardH - 1}" rx="14" fill="url(#${grad})" stroke="${t.border}"/>`);
+
+  const max = Math.max(1, ...daily);
+  let lastMonth = -1;
+  for (let w = 0; w < WEEKS; w++) {
+    const monday = new Date(firstDay + w * 7 * DAY);
+    if (monday.getUTCMonth() !== lastMonth && monday.getUTCDate() <= 7) {
+      lastMonth = monday.getUTCMonth();
+      parts.push(`<text x="${(left + w * pitch).toFixed(1)}" y="${top - 12}" font-size="11" fill="${t.text}">${MONTHS[lastMonth]}</text>`);
+    }
+    for (let d = 0; d < 7; d++) {
+      const index = w * 7 + d;
+      if (index >= days) continue;
+      const count = daily[index];
+      const date = new Date(firstDay + index * DAY).toISOString().slice(0, 10);
+      parts.push(
+        `<rect x="${(left + w * pitch).toFixed(1)}" y="${top + d * pitch}" width="${cell}" height="${cell}" rx="2.5" fill="${t.heat[level(count, max)]}"><title>${date}: ${count} commit${count === 1 ? '' : 's'}</title></rect>`,
+      );
+    }
+  }
+
+  // Legend.
+  const legendY = top + 7 * pitch + 14;
+  const legendX = W - left - 5 * pitch - 34;
+  parts.push(`<text x="${legendX - 8}" y="${legendY + 9}" text-anchor="end" font-size="11" fill="${t.text}">Less</text>`);
+  t.heat.forEach((color, i) => parts.push(`<rect x="${legendX + i * pitch}" y="${legendY}" width="${cell}" height="${cell}" rx="2.5" fill="${color}"/>`));
+  parts.push(`<text x="${legendX + 5 * pitch + 4}" y="${legendY + 9}" font-size="11" fill="${t.text}">More</text>`);
+
+  const H = gridTop + cardH;
+  return svg(W, H, `${commits} commits on ${activeDays} days across ${repos.length} public repositories in the last year`, `<defs>${cardGradient(t, grad)}</defs>\n${parts.join('\n')}`);
+}
+
+for (const [theme, t] of Object.entries(THEMES)) {
+  await writeFile(new URL(`activity-${theme}.svg`, ASSETS), activity(t, theme));
+}
+
+console.log(`${commits} commits on ${activeDays} days across ${repos.length} repositories`);

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 384" width="880" height="384" role="img" aria-label="Money that adds up: Every payment is booked from one account to another, so money can't be duplicated or disappear. The server decides: Players ask, the server checks. Prices, amounts and positions are never taken on trust. Permissions per person: Roles, plus one-off grants or blocks for a single staff member, with optional expiry dates. Live settings: Change prices, places and toggles in game. Every version is kept, so any change can be undone. A trail for everything: Every change is linked to what caused it, so reports are settled with facts, not guesswork. Setup that explains itself: A built-in health check finds problems and tells you exactly how to fix them.">
+<style>text{font-family:Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}</style>
+<defs><linearGradient id="card-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3f4f6"/></linearGradient></defs>
+<g transform="translate(0.0 0)">
+  <rect x="0.5" y="0.5" width="281.7" height="183" rx="14" fill="url(#card-light)" stroke="#d5d9de"/>
+  <rect x="22" y="22" width="44" height="44" rx="11" fill="none" stroke="#d5d9de"/>
+  <g transform="translate(28 28)" fill="none" stroke="#16181b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="22" height="18" rx="3"/><path d="M5 13h22M11 19h4M19 19h2"/></g>
+  <text x="22" y="100" font-size="16" font-weight="700" fill="#16181b">Money that adds up</text>
+  <text x="22" y="128" font-size="13" fill="#5a6270">Every payment is booked from one</text>
+  <text x="22" y="147" font-size="13" fill="#5a6270">account to another, so money can't</text>
+  <text x="22" y="166" font-size="13" fill="#5a6270">be duplicated or disappear.</text>
+</g>
+<g transform="translate(298.7 0)">
+  <rect x="0.5" y="0.5" width="281.7" height="183" rx="14" fill="url(#card-light)" stroke="#d5d9de"/>
+  <rect x="22" y="22" width="44" height="44" rx="11" fill="none" stroke="#d5d9de"/>
+  <g transform="translate(28 28)" fill="none" stroke="#16181b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l10 4v7c0 7-4.5 11-10 13C10.5 26 6 22 6 15V8z"/><path d="M11.5 16l3 3 6-6"/></g>
+  <text x="22" y="100" font-size="16" font-weight="700" fill="#16181b">The server decides</text>
+  <text x="22" y="128" font-size="13" fill="#5a6270">Players ask, the server checks.</text>
+  <text x="22" y="147" font-size="13" fill="#5a6270">Prices, amounts and positions</text>
+  <text x="22" y="166" font-size="13" fill="#5a6270">are never taken on trust.</text>
+</g>
+<g transform="translate(597.3 0)">
+  <rect x="0.5" y="0.5" width="281.7" height="183" rx="14" fill="url(#card-light)" stroke="#d5d9de"/>
+  <rect x="22" y="22" width="44" height="44" rx="11" fill="none" stroke="#d5d9de"/>
+  <g transform="translate(28 28)" fill="none" stroke="#16181b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="16" r="5"/><path d="M16 16h11M23 16v4M27 16v3"/></g>
+  <text x="22" y="100" font-size="16" font-weight="700" fill="#16181b">Permissions per person</text>
+  <text x="22" y="128" font-size="13" fill="#5a6270">Roles, plus one-off grants or</text>
+  <text x="22" y="147" font-size="13" fill="#5a6270">blocks for a single staff member,</text>
+  <text x="22" y="166" font-size="13" fill="#5a6270">with optional expiry dates.</text>
+</g>
+<g transform="translate(0.0 200)">
+  <rect x="0.5" y="0.5" width="281.7" height="183" rx="14" fill="url(#card-light)" stroke="#d5d9de"/>
+  <rect x="22" y="22" width="44" height="44" rx="11" fill="none" stroke="#d5d9de"/>
+  <g transform="translate(28 28)" fill="none" stroke="#16181b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h20M6 16h20M6 23h20"/><circle cx="12" cy="9" r="2.5"/><circle cx="21" cy="16" r="2.5"/><circle cx="14" cy="23" r="2.5"/></g>
+  <text x="22" y="100" font-size="16" font-weight="700" fill="#16181b">Live settings</text>
+  <text x="22" y="128" font-size="13" fill="#5a6270">Change prices, places and toggles</text>
+  <text x="22" y="147" font-size="13" fill="#5a6270">in game. Every version is kept,</text>
+  <text x="22" y="166" font-size="13" fill="#5a6270">so any change can be undone.</text>
+</g>
+<g transform="translate(298.7 200)">
+  <rect x="0.5" y="0.5" width="281.7" height="183" rx="14" fill="url(#card-light)" stroke="#d5d9de"/>
+  <rect x="22" y="22" width="44" height="44" rx="11" fill="none" stroke="#d5d9de"/>
+  <g transform="translate(28 28)" fill="none" stroke="#16181b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="23" r="2.5"/><circle cx="16" cy="9" r="2.5"/><circle cx="24" cy="20" r="2.5"/><path d="M9.5 21l5-9.5M18 10.5l4.5 7.5"/></g>
+  <text x="22" y="100" font-size="16" font-weight="700" fill="#16181b">A trail for everything</text>
+  <text x="22" y="128" font-size="13" fill="#5a6270">Every change is linked to what</text>
+  <text x="22" y="147" font-size="13" fill="#5a6270">caused it, so reports are settled</text>
+  <text x="22" y="166" font-size="13" fill="#5a6270">with facts, not guesswork.</text>
+</g>
+<g transform="translate(597.3 200)">
+  <rect x="0.5" y="0.5" width="281.7" height="183" rx="14" fill="url(#card-light)" stroke="#d5d9de"/>
+  <rect x="22" y="22" width="44" height="44" rx="11" fill="none" stroke="#d5d9de"/>
+  <g transform="translate(28 28)" fill="none" stroke="#16181b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h6l3-7 5 14 3-7h7"/></g>
+  <text x="22" y="100" font-size="16" font-weight="700" fill="#16181b">Setup that explains itself</text>
+  <text x="22" y="128" font-size="13" fill="#5a6270">A built-in health check finds</text>
+  <text x="22" y="147" font-size="13" fill="#5a6270">problems and tells you exactly</text>
+  <text x="22" y="166" font-size="13" fill="#5a6270">how to fix them.</text>
+</g>
+</svg>
