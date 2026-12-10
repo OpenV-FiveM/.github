@@ -25,6 +25,11 @@ OpenV is built for servers that run a real economy and a real staff team:
 More resources get their own repo as the [roadmap](https://github.com/OpenV-FiveM/openv/blob/main/docs/05-roadmap.md)
 reaches them.
 
+## Community
+
+Join the [OpenV Discord](https://discord.gg/59jFg4K2Kd) for announcements, help and development chat. Security issues
+are never reported there: use GitHub's private vulnerability reporting.
+
 ## Contributing
 
 Read the [contributing guide](https://github.com/OpenV-FiveM/.github/blob/main/CONTRIBUTING.md) and the hub's
