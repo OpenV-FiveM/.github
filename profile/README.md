@@ -1,5 +1,7 @@
 # OpenV
 
+[![Join the OpenV Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/59jFg4K2Kd)
+
 **An open-source, server-authoritative FiveM framework, written in TypeScript and MIT-licensed.**
 
 > **Status:** Phase 1 (core kernel) in progress. Nothing is released yet.
