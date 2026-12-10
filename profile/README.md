@@ -10,7 +10,8 @@
 <p align="center">
   <a href="https://discord.gg/59jFg4K2Kd"><img src="https://img.shields.io/discord/1580597967742836748?style=for-the-badge&label=Discord&logo=discord&logoColor=white&labelColor=101114&color=5865F2" alt="Discord"></a>
   <a href="https://github.com/OpenV-FiveM/openv"><img src="https://img.shields.io/badge/Source-101114?style=for-the-badge&logo=github&logoColor=white" alt="Source"></a>
-  <a href="https://github.com/OpenV-FiveM/openv/blob/main/docs/05-roadmap.md"><img src="https://img.shields.io/badge/Roadmap-F5F6F7?style=for-the-badge" alt="Roadmap"></a>
+  <a href="https://openv-fivem.github.io/openv/"><img src="https://img.shields.io/badge/Docs-F5F6F7?style=for-the-badge" alt="Docs"></a>
+  <a href="https://openv-fivem.github.io/openv/05-roadmap/"><img src="https://img.shields.io/badge/Roadmap-F5F6F7?style=for-the-badge" alt="Roadmap"></a>
   <a href="https://github.com/OpenV-FiveM/openv/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-F5F6F7?style=for-the-badge&labelColor=101114" alt="MIT License"></a>
 </p>
 
@@ -57,7 +58,7 @@ foundation. We want it to be the last framework you ever need to switch to, and 
 </picture>
 
 Each stage starts once the one before it is finished and tested. The details are in the
-[full roadmap](https://github.com/OpenV-FiveM/openv/blob/main/docs/05-roadmap.md).
+[full roadmap](https://openv-fivem.github.io/openv/05-roadmap/).
 
 ## Activity
 
