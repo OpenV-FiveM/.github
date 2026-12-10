@@ -30,8 +30,8 @@ const FEATURES = [
 /** status: done | now | planned. Exactly one stage should be `now`. */
 const STAGES = [
   { name: 'Planning', detail: ['The full design,', 'in public'], status: 'done' },
-  { name: 'Core', detail: ['Money, logs,', 'permissions, zones'], status: 'now' },
-  { name: 'Foundations', detail: ['SDKs, characters,', 'government'], status: 'planned' },
+  { name: 'Core', detail: ['Money, logs,', 'permissions, zones'], status: 'done' },
+  { name: 'Foundations', detail: ['SDKs, characters,', 'government'], status: 'now' },
   { name: 'Screens', detail: ['In-game UI and', 'live settings'], status: 'planned' },
   { name: 'Playable', detail: ['Inventory, cars,', 'banking, medical'], status: 'planned' },
   { name: 'Jobs', detail: ['Police, EMS,', 'mechanics, shops'], status: 'planned' },
