@@ -1,0 +1,33 @@
+name: Bug report
+description: Something in OpenV does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Security problems go to the security policy, not here.** Never paste `server.cfg`, connection strings, license keys or webhooks.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Hub commit or resource version.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. …\n2. …"
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: "`openv:doctor` output and relevant log lines (with correlationIds)"
+      render: text
