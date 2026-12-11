@@ -32,8 +32,8 @@ const STAGES = [
   { name: 'Planning', detail: ['The full design,', 'in public'], status: 'done' },
   { name: 'Core', detail: ['Money, logs,', 'permissions, zones'], status: 'done' },
   { name: 'Foundations', detail: ['SDKs, characters,', 'government'], status: 'done' },
-  { name: 'Screens', detail: ['In-game UI and', 'live settings'], status: 'now' },
-  { name: 'Playable', detail: ['Inventory, cars,', 'banking, medical'], status: 'planned' },
+  { name: 'Screens', detail: ['In-game UI and', 'live settings'], status: 'done' },
+  { name: 'Playable', detail: ['Inventory, cars,', 'banking, medical'], status: 'now' },
   { name: 'Jobs', detail: ['Police, EMS,', 'mechanics, shops'], status: 'planned' },
   { name: 'City', detail: ['Phone, housing,', 'crime, heists'], status: 'planned' },
 ];
