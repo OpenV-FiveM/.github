@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 190" width="880" height="190" role="img" aria-label="Roadmap: Planning (done), Core (done), Foundations (in progress), Screens (planned), Playable (planned), Jobs (planned), City (planned)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 190" width="880" height="190" role="img" aria-label="Roadmap: Planning (done), Core (done), Foundations (done), Screens (in progress), Playable (planned), Jobs (planned), City (planned)">
 <style>text{font-family:Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}</style>
 <defs><linearGradient id="road-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17181a"/><stop offset="1" stop-color="#0b0c0d"/></linearGradient></defs>
 <rect x="0.5" y="0.5" width="879" height="189" rx="14" fill="url(#road-dark)" stroke="#2b2e33"/>
 <line x1="80" x2="800" y1="62" y2="62" stroke="#2b2e33" stroke-width="2"/>
-<line x1="80" x2="320" y1="62" y2="62" stroke="#ffffff" stroke-width="2"/>
+<line x1="80" x2="440" y1="62" y2="62" stroke="#ffffff" stroke-width="2"/>
 <circle cx="80" cy="62" r="11" fill="#ffffff"/>
 <path d="M75.5 62l3 3 6-6" fill="none" stroke="#0b0c0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="80" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#f5f6f7">Planning</text>
@@ -14,18 +14,19 @@
 <text x="200" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#f5f6f7">Core</text>
 <text x="200" y="126" text-anchor="middle" font-size="12.5" fill="#9aa1a9">Money, logs,</text>
 <text x="200" y="144" text-anchor="middle" font-size="12.5" fill="#9aa1a9">permissions, zones</text>
-<circle cx="320" cy="62" r="17" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="6"/>
-<circle cx="320" cy="62" r="11" fill="#0b0c0d" stroke="#ffffff" stroke-width="2"/>
-<circle cx="320" cy="62" r="4.5" fill="#ffffff"/>
-<rect x="298" y="16" width="44" height="20" rx="10" fill="#ffffff"/>
-<text x="320" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#0b0c0d">NOW</text>
+<circle cx="320" cy="62" r="11" fill="#ffffff"/>
+<path d="M315.5 62l3 3 6-6" fill="none" stroke="#0b0c0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="320" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#f5f6f7">Foundations</text>
 <text x="320" y="126" text-anchor="middle" font-size="12.5" fill="#9aa1a9">SDKs, characters,</text>
 <text x="320" y="144" text-anchor="middle" font-size="12.5" fill="#9aa1a9">government</text>
-<circle cx="440" cy="62" r="10" fill="#0b0c0d" stroke="#5c636b" stroke-width="2"/>
-<text x="440" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#9aa1a9">Screens</text>
-<text x="440" y="126" text-anchor="middle" font-size="12.5" fill="#5c636b">In-game UI and</text>
-<text x="440" y="144" text-anchor="middle" font-size="12.5" fill="#5c636b">live settings</text>
+<circle cx="440" cy="62" r="17" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="6"/>
+<circle cx="440" cy="62" r="11" fill="#0b0c0d" stroke="#ffffff" stroke-width="2"/>
+<circle cx="440" cy="62" r="4.5" fill="#ffffff"/>
+<rect x="418" y="16" width="44" height="20" rx="10" fill="#ffffff"/>
+<text x="440" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#0b0c0d">NOW</text>
+<text x="440" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#f5f6f7">Screens</text>
+<text x="440" y="126" text-anchor="middle" font-size="12.5" fill="#9aa1a9">In-game UI and</text>
+<text x="440" y="144" text-anchor="middle" font-size="12.5" fill="#9aa1a9">live settings</text>
 <circle cx="560" cy="62" r="10" fill="#0b0c0d" stroke="#5c636b" stroke-width="2"/>
 <text x="560" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#9aa1a9">Playable</text>
 <text x="560" y="126" text-anchor="middle" font-size="12.5" fill="#5c636b">Inventory, cars,</text>

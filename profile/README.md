@@ -54,7 +54,7 @@ foundation. We want it to be the last framework you ever need to switch to, and 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OpenV-FiveM/.github/main/profile/assets/roadmap-dark.svg">
-  <img src="https://raw.githubusercontent.com/OpenV-FiveM/.github/main/profile/assets/roadmap-light.svg" width="100%" alt="Roadmap: Planning and Core are done, Foundations is in progress, then Screens, Playable, Jobs and City">
+  <img src="https://raw.githubusercontent.com/OpenV-FiveM/.github/main/profile/assets/roadmap-light.svg" width="100%" alt="Roadmap: Planning, Core and Foundations are done, Screens is in progress, then Playable, Jobs and City">
 </picture>
 
 Each stage starts once the one before it is finished and tested. The details are in the
