@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 302" width="880" height="302" role="img" aria-label="107 commits on 2 days across 6 public repositories in the last year">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 302" width="880" height="302" role="img" aria-label="182 commits on 3 days across 7 public repositories in the last year">
 <style>text{font-family:Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}</style>
 <defs><linearGradient id="act-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17181a"/><stop offset="1" stop-color="#0b0c0d"/></linearGradient></defs>
 <rect x="0.5" y="0.5" width="281.7" height="103" rx="14" fill="url(#act-dark)" stroke="#2b2e33"/>
-<text x="24.0" y="58" font-size="38" font-weight="800" fill="#f5f6f7">107</text>
+<text x="24.0" y="58" font-size="38" font-weight="800" fill="#f5f6f7">182</text>
 <text x="24.0" y="84" font-size="13" fill="#9aa1a9">commits in the last year</text>
 <rect x="299.2" y="0.5" width="281.7" height="103" rx="14" fill="url(#act-dark)" stroke="#2b2e33"/>
-<text x="322.7" y="58" font-size="38" font-weight="800" fill="#f5f6f7">2</text>
+<text x="322.7" y="58" font-size="38" font-weight="800" fill="#f5f6f7">3</text>
 <text x="322.7" y="84" font-size="13" fill="#9aa1a9">days with commits</text>
 <rect x="597.8" y="0.5" width="281.7" height="103" rx="14" fill="url(#act-dark)" stroke="#2b2e33"/>
-<text x="621.3" y="58" font-size="38" font-weight="800" fill="#f5f6f7">6</text>
+<text x="621.3" y="58" font-size="38" font-weight="800" fill="#f5f6f7">7</text>
 <text x="621.3" y="84" font-size="13" fill="#9aa1a9">public repositories</text>
 <rect x="0.5" y="120.5" width="879" height="181" rx="14" fill="url(#act-dark)" stroke="#2b2e33"/>
 <rect x="70.5" y="160" width="11" height="11" rx="2.5" fill="#24272c"><title>2025-12-08: 0 commits</title></rect>
@@ -390,8 +390,9 @@
 <rect x="798.5" y="160" width="11" height="11" rx="2.5" fill="#24272c"><title>2026-12-07: 0 commits</title></rect>
 <rect x="798.5" y="174" width="11" height="11" rx="2.5" fill="#24272c"><title>2026-12-08: 0 commits</title></rect>
 <rect x="798.5" y="188" width="11" height="11" rx="2.5" fill="#24272c"><title>2026-12-09: 0 commits</title></rect>
-<rect x="798.5" y="202" width="11" height="11" rx="2.5" fill="#f5f6f7"><title>2026-12-10: 64 commits</title></rect>
-<rect x="798.5" y="216" width="11" height="11" rx="2.5" fill="#b4bac1"><title>2026-12-11: 43 commits</title></rect>
+<rect x="798.5" y="202" width="11" height="11" rx="2.5" fill="#b4bac1"><title>2026-12-10: 64 commits</title></rect>
+<rect x="798.5" y="216" width="11" height="11" rx="2.5" fill="#f5f6f7"><title>2026-12-11: 112 commits</title></rect>
+<rect x="798.5" y="230" width="11" height="11" rx="2.5" fill="#3b3f45"><title>2026-12-12: 6 commits</title></rect>
 <text x="697.5" y="281" text-anchor="end" font-size="11" fill="#9aa1a9">Less</text>
 <rect x="705.5" y="272" width="11" height="11" rx="2.5" fill="#24272c"/>
 <rect x="719.5" y="272" width="11" height="11" rx="2.5" fill="#3b3f45"/>
